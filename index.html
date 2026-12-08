@@ -1,166 +1,194 @@
-
 <!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sagar & Samiksha Wedding Invitation</title>
-
+<title>Sagar & Samiksha | Engagement Invitation</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Georgia,serif;
- text-align:center;
- color:#713d48;
- background:linear-gradient(135deg,#f9e4e5,#fff5ef,#e9c5bd);
- min-height:100vh;
- overflow-x:hidden;
+  margin:0; min-height:100vh; overflow-x:hidden; text-align:center;
+  font-family:Georgia,serif; color:#75434b;
+  background:linear-gradient(135deg,#f7dedc,#fff5ef,#e8c3b9);
 }
 .card{
- max-width:650px;
- margin:35px auto;
- padding:35px 20px;
- border:3px double #bd8b75;
- border-radius:22px;
- background:rgba(255,255,255,.72);
- box-shadow:0 8px 30px #9b667044;
+  width:min(650px,92%); margin:28px auto; padding:30px 20px;
+  border:3px double #bd8b75; border-radius:24px;
+  background:rgba(255,255,255,.82); box-shadow:0 8px 30px #8b596044;
 }
-.top{font-size:22px;color:#a66b60}
-h1{
- font-size:42px;
- color:#a45c61;
- margin:22px 0;
-}
-.heart{font-size:30px;color:#bd7c79}
-.line{color:#bd8b75;font-size:25px}
-.details{
- font-size:19px;
- line-height:1.9;
- margin:25px 0;
-}
+.top{font-size:23px;color:#a36d61}
+h1{font-size:clamp(34px,8vw,48px);color:#a45c65;margin:20px 0}
+h2{color:#a45c65}
+.line{color:#bd8b75;font-size:24px;margin:17px}
+.details{font-size:18px;line-height:1.9;margin:24px 0}
 button{
- background:#a65f65;
- color:white;
- border:0;
- padding:14px 30px;
- border-radius:30px;
- font-size:17px;
- cursor:pointer;
+  border:0;border-radius:30px;padding:14px 28px;color:white;
+  background:#a45c65;font-size:17px;cursor:pointer;
 }
-button:hover{background:#82434c}
-#musicArea{margin:18px auto;max-width:360px}
-#musicArea iframe{width:100%;height:203px;border:0;border-radius:12px}
-#countdown{
- font-size:22px;
- color:#934f58;
- font-weight:bold;
- margin-top:15px;
+button:active{transform:scale(.98)}
+#scratchScreen{
+  position:fixed;inset:0;z-index:20;display:flex;align-items:center;
+  justify-content:center;padding:18px;
+  background:linear-gradient(135deg,#f4d3d0,#fff1e9,#d9aaa2);
 }
-.petals{
- position:fixed;
- top:-30px;
- z-index:5;
- pointer-events:none;
- animation:fall linear infinite;
+.scratchBox{
+  width:min(390px,100%);padding:22px;border:3px double #b98775;
+  border-radius:22px;background:#fff8f2;box-shadow:0 10px 35px #74464a55;
 }
-@keyframes fall{
- to{transform:translateY(110vh) rotate(360deg)}
-}
-a{color:#9b515c}
+#scratchCanvas{width:100%;height:185px;display:block;border-radius:14px;touch-action:none}
+#scratchHint{font-size:14px;color:#98636a}
+#invitation{display:none}
+#musicStatus{font-size:13px;margin:12px;color:#98636a}
+#countdown{font-size:21px;font-weight:bold;color:#974f5b;line-height:1.6}
+.petal{position:fixed;top:-35px;z-index:5;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+a{color:#984f5b}
 </style>
 </head>
-
 <body>
 
-<div class="card">
-
-<div class="top">॥ श्री गणेशाय नमः ॥</div>
-<div class="line">❀ ❀ ❀</div>
-
-<p>With the blessings of our families</p>
-<p>We cordially invite you to celebrate the wedding of</p>
-
-<h1>Sagar <span class="heart">&</span> Samiksha</h1>
-
-<div class="line">♡ ━━━━━━━━━ ♡</div>
-
-<p class="details">
-💍 Wedding Celebration<br>
-📅 10 December 2026<br>
-⏰ 10:30 AM<br><br>
-
-📍 Wedding Venue<br>
-566P+J2G, Unnamed Road,<br>
-Mhada Colony, Kulgaon,<br>
-Badlapur, Maharashtra 421503
-</p>
-
-<a target="_blank"
-href="https://www.google.com/maps/search/?api=1&query=566P%2BJ2G+Mhada+Colony+Kulgaon+Badlapur+Maharashtra">
-View Location on Google Maps
-</a>
-
-<br><br>
-
-<button id="openBtn" onclick="openInvitation()">
-❤️ Open Invitation ❤️
-</button>
-
-<div id="musicArea"></div>
-
-<div class="line">❀ ❀ ❀</div>
-
-<p>आपली उपस्थिती हीच आमच्यासाठी अनमोल भेट आहे.</p>
-<p>With Love ❤️</p>
-
-<div class="line">♡ ━━━━━━━━━ ♡</div>
-
-<p>Wedding Countdown</p>
-<div id="countdown">Loading...</div>
-
+<!-- Scratch card opening screen -->
+<div id="scratchScreen">
+  <div class="scratchBox">
+    <div class="top">॥ श्री गणेशाय नमः ॥</div>
+    <h2>You're Invited!</h2>
+    <p>Scratch the card to reveal your invitation ❤️</p>
+    <canvas id="scratchCanvas" width="700" height="340"></canvas>
+    <p id="scratchHint">बोटाने / माऊसने कार्ड Scratch करा</p>
+    <button id="revealBtn" style="display:none" onclick="showInvitation()">Open Invitation ❤️</button>
+  </div>
 </div>
 
-<script>
-function openInvitation(){
- document.getElementById("openBtn").style.display="none";
+<audio id="bgMusic" src="makhmali.mp3" preload="auto"></audio>
 
- document.getElementById("musicArea").innerHTML =
- '<iframe src="https://www.youtube.com/embed/LvKAf6bBwpk?autoplay=1&controls=0&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+<main id="invitation">
+  <section class="card">
+    <div class="top">॥ श्री गणेशाय नमः ॥</div>
+    <div class="line">❀ ❀ ❀</div>
+    <p>With the blessings of our families</p>
+    <p>We cordially invite you to celebrate the engagement of</p>
+
+    <h1>Sagar <span style="color:#bd8580">&</span> Samiksha</h1>
+    <div class="line">♡ ━━━━━━━━━ ♡</div>
+
+    <h2>Engagement Ceremony</h2>
+    <div class="details">
+      📅 <strong>10 December 2026</strong><br>
+      ⏰ <strong>10:30 AM</strong><br><br>
+      📍 <strong>Venue</strong><br>
+      566P+J2G, Unnamed Road,<br>
+      Mhada Colony, Kulgaon,<br>
+      Badlapur, Maharashtra 421503
+    </div>
+
+    <a target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&query=566P%2BJ2G%2C+Mhada+Colony%2C+Kulgaon%2C+Badlapur%2C+Maharashtra+421503">
+      View Location on Google Maps
+    </a>
+
+    <div class="line">❀ ❀ ❀</div>
+    <p>आपली उपस्थिती हीच आमच्यासाठी अनमोल भेट आहे.</p>
+    <p>With Love ❤️</p>
+    <div class="line">♡ ━━━━━━━━━ ♡</div>
+
+    <p>Engagement Countdown</p>
+    <div id="countdown">Loading...</div>
+    <div id="musicStatus">Makhmali ❤️</div>
+  </section>
+</main>
+
+<script>
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+let scratching = false;
+let scratchedPercent = 0;
+
+function coverScratchCard(){
+  ctx.globalCompositeOperation = "source-over";
+  const grad = ctx.createLinearGradient(0,0,700,340);
+  grad.addColorStop(0,"#bd8b75");
+  grad.addColorStop(1,"#e8bdb5");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,700,340);
+  ctx.fillStyle = "#fff8f2";
+  ctx.font = "bold 48px Georgia";
+  ctx.textAlign = "center";
+  ctx.fillText("SCRATCH HERE",350,150);
+  ctx.font = "38px Georgia";
+  ctx.fillText("❤️  S + S  ❤️",350,220);
+}
+coverScratchCard();
+
+function getPos(e){
+  const r = canvas.getBoundingClientRect();
+  const p = e.touches ? e.touches[0] : e;
+  return {x:(p.clientX-r.left)*canvas.width/r.width,
+          y:(p.clientY-r.top)*canvas.height/r.height};
+}
+function scratch(e){
+  if(!scratching) return;
+  e.preventDefault();
+  const p=getPos(e);
+  ctx.globalCompositeOperation="destination-out";
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,38,0,Math.PI*2);
+  ctx.fill();
+  checkScratch();
+}
+function checkScratch(){
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let clear=0, total=0;
+  for(let i=3;i<pixels.length;i+=16){
+    total++;
+    if(pixels[i]===0) clear++;
+  }
+  scratchedPercent=clear/total;
+  if(scratchedPercent>.38){
+    document.getElementById("revealBtn").style.display="inline-block";
+    document.getElementById("scratchHint").textContent="Invitation पाहण्यासाठी Open Invitation दाबा ❤️";
+  }
+}
+canvas.addEventListener("pointerdown",e=>{scratching=true;canvas.setPointerCapture(e.pointerId);scratch(e)});
+canvas.addEventListener("pointermove",scratch);
+canvas.addEventListener("pointerup",()=>scratching=false);
+canvas.addEventListener("pointercancel",()=>scratching=false);
+
+function showInvitation(){
+  document.getElementById("scratchScreen").style.display="none";
+  document.getElementById("invitation").style.display="block";
+  const music=document.getElementById("bgMusic");
+  music.play().then(()=>{
+    document.getElementById("musicStatus").textContent="Makhmali ❤️";
+  }).catch(()=>{
+    document.getElementById("musicStatus").textContent="गाणं सुरू झालं नाही. MP3 फाईलचे नाव makhmali.mp3 आहे का ते तपासा.";
+  });
 }
 
 function updateCountdown(){
- const wedding = new Date("December 10, 2026 10:30:00").getTime();
- const now = new Date().getTime();
- const distance = wedding-now;
-
- if(distance<=0){
-  document.getElementById("countdown").innerHTML="आजचा शुभ दिवस! ❤️";
-  return;
- }
-
- const days=Math.floor(distance/(1000*60*60*24));
- const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
- const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
- const seconds=Math.floor((distance%(1000*60))/1000);
-
- document.getElementById("countdown").innerHTML =
- days+" Days : "+hours+" Hours : "+minutes+" Minutes : "+seconds+" Seconds";
+  const target=new Date("December 10, 2026 10:30:00").getTime();
+  const now=Date.now();
+  const d=target-now;
+  const el=document.getElementById("countdown");
+  if(d<=0){el.textContent="आजचा शुभ दिवस! ❤️";return;}
+  const days=Math.floor(d/86400000);
+  const hours=Math.floor((d%86400000)/3600000);
+  const mins=Math.floor((d%3600000)/60000);
+  const secs=Math.floor((d%60000)/1000);
+  el.textContent=`${days} Days : ${hours} Hours : ${mins} Minutes : ${secs} Seconds`;
 }
-setInterval(updateCountdown,1000);
 updateCountdown();
+setInterval(updateCountdown,1000);
 
-for(let i=0;i<18;i++){
- let petal=document.createElement("div");
- petal.className="petals";
- petal.innerHTML="🌹";
- petal.style.left=Math.random()*100+"vw";
- petal.style.animationDuration=(5+Math.random()*7)+"s";
- petal.style.animationDelay=Math.random()*5+"s";
- petal.style.fontSize=(12+Math.random()*15)+"px";
- document.body.appendChild(petal);
+for(let i=0;i<22;i++){
+  const p=document.createElement("div");
+  p.className="petal";
+  p.textContent=["🌹","🌸","❀"][i%3];
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(7+Math.random()*8)+"s";
+  p.style.animationDelay=(-Math.random()*12)+"s";
+  p.style.fontSize=(14+Math.random()*13)+"px";
+  document.body.appendChild(p);
 }
 </script>
-
 </body>
 </html>
