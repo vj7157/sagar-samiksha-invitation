@@ -1,62 +1,166 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sagar & Samiksha Engagement</title>
+<title>Sagar & Samiksha Wedding Invitation</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff0f3,#f8dce5,#fff8f0);font-family:Georgia,serif;color:#713d50;text-align:center;padding:25px}
-.card{max-width:520px;margin:35px auto;background:#fffaf8;border:2px solid #d6a0a9;border-radius:22px;padding:35px 22px;box-shadow:0 10px 35px #9b647533}
-.small{letter-spacing:3px;color:#a66b7d}
-h1{font-size:38px;color:#9b536b;margin:20px 0}
-h2{font-size:23px;font-weight:normal}
-.line{width:100px;border-top:1px solid #c995a5;margin:25px auto}
-.date{font-size:22px;line-height:1.8;color:#8c4e63}
-.venue{font-family:Arial,sans-serif;line-height:1.7;font-size:16px}
-button{background:#a65e76;color:white;border:0;padding:14px 28px;border-radius:30px;font-size:16px;margin:15px;cursor:pointer}
-.petals{position:fixed;top:-30px;animation:fall 8s linear infinite;font-size:22px;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ text-align:center;
+ color:#713d48;
+ background:linear-gradient(135deg,#f9e4e5,#fff5ef,#e9c5bd);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+.card{
+ max-width:650px;
+ margin:35px auto;
+ padding:35px 20px;
+ border:3px double #bd8b75;
+ border-radius:22px;
+ background:rgba(255,255,255,.72);
+ box-shadow:0 8px 30px #9b667044;
+}
+.top{font-size:22px;color:#a66b60}
+h1{
+ font-size:42px;
+ color:#a45c61;
+ margin:22px 0;
+}
+.heart{font-size:30px;color:#bd7c79}
+.line{color:#bd8b75;font-size:25px}
+.details{
+ font-size:19px;
+ line-height:1.9;
+ margin:25px 0;
+}
+button{
+ background:#a65f65;
+ color:white;
+ border:0;
+ padding:14px 30px;
+ border-radius:30px;
+ font-size:17px;
+ cursor:pointer;
+}
+button:hover{background:#82434c}
+#musicArea{margin:18px auto;max-width:360px}
+#musicArea iframe{width:100%;height:203px;border:0;border-radius:12px}
+#countdown{
+ font-size:22px;
+ color:#934f58;
+ font-weight:bold;
+ margin-top:15px;
+}
+.petals{
+ position:fixed;
+ top:-30px;
+ z-index:5;
+ pointer-events:none;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+a{color:#9b515c}
 </style>
 </head>
+
 <body>
+
 <div class="card">
-<div class="small">॥ श्री गणेशाय नमः ॥</div>
-<div class="line"></div>
-<p class="small">A BEAUTIFUL BEGINNING</p>
-<h2>Engagement Ceremony</h2>
-<h1>Sagar</h1>
-<h2>&</h2>
-<h1>Samiksha</h1>
-<div class="line"></div>
-<p>With the blessings of our families,<br>we invite you to celebrate our special day.</p>
-<div class="date">
-<strong>10 December 2026</strong><br>
-10:30 AM
-</div>
-<div class="line"></div>
-<h2>Venue</h2>
-<div class="venue">
+
+<div class="top">॥ श्री गणेशाय नमः ॥</div>
+<div class="line">❀ ❀ ❀</div>
+
+<p>With the blessings of our families</p>
+<p>We cordially invite you to celebrate the wedding of</p>
+
+<h1>Sagar <span class="heart">&</span> Samiksha</h1>
+
+<div class="line">♡ ━━━━━━━━━ ♡</div>
+
+<p class="details">
+💍 Wedding Celebration<br>
+📅 10 December 2026<br>
+⏰ 10:30 AM<br><br>
+
+📍 Wedding Venue<br>
 566P+J2G, Unnamed Road,<br>
 Mhada Colony, Kulgaon,<br>
 Badlapur, Maharashtra 421503
-</div>
-<a href="https://www.google.com/maps/search/?api=1&query=566P%2BJ2G%2C+Mhada+Colony%2C+Kulgaon%2C+Badlapur%2C+Maharashtra+421503" target="_blank">
-<button>View Location</button>
+</p>
+
+<a target="_blank"
+href="https://www.google.com/maps/search/?api=1&query=566P%2BJ2G+Mhada+Colony+Kulgaon+Badlapur+Maharashtra">
+View Location on Google Maps
 </a>
-<div class="line"></div>
-<p class="small">YOUR PRESENCE WILL MAKE OUR DAY SPECIAL</p>
+
+<br><br>
+
+<button id="openBtn" onclick="openInvitation()">
+❤️ Open Invitation ❤️
+</button>
+
+<div id="musicArea"></div>
+
+<div class="line">❀ ❀ ❀</div>
+
+<p>आपली उपस्थिती हीच आमच्यासाठी अनमोल भेट आहे.</p>
+<p>With Love ❤️</p>
+
+<div class="line">♡ ━━━━━━━━━ ♡</div>
+
+<p>Wedding Countdown</p>
+<div id="countdown">Loading...</div>
+
 </div>
+
 <script>
+function openInvitation(){
+ document.getElementById("openBtn").style.display="none";
+
+ document.getElementById("musicArea").innerHTML =
+ '<iframe src="https://www.youtube.com/embed/LvKAf6bBwpk?autoplay=1&controls=0&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+}
+
+function updateCountdown(){
+ const wedding = new Date("December 10, 2026 10:30:00").getTime();
+ const now = new Date().getTime();
+ const distance = wedding-now;
+
+ if(distance<=0){
+  document.getElementById("countdown").innerHTML="आजचा शुभ दिवस! ❤️";
+  return;
+ }
+
+ const days=Math.floor(distance/(1000*60*60*24));
+ const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+ const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+ const seconds=Math.floor((distance%(1000*60))/1000);
+
+ document.getElementById("countdown").innerHTML =
+ days+" Days : "+hours+" Hours : "+minutes+" Minutes : "+seconds+" Seconds";
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
 for(let i=0;i<18;i++){
-let p=document.createElement('div');
-p.className='petals';p.innerHTML='🌸';
-p.style.left=Math.random()*100+'%';
-p.style.animationDelay=Math.random()*8+'s';
-p.style.animationDuration=(6+Math.random()*6)+'s';
-document.body.appendChild(p);
+ let petal=document.createElement("div");
+ petal.className="petals";
+ petal.innerHTML="🌹";
+ petal.style.left=Math.random()*100+"vw";
+ petal.style.animationDuration=(5+Math.random()*7)+"s";
+ petal.style.animationDelay=Math.random()*5+"s";
+ petal.style.fontSize=(12+Math.random()*15)+"px";
+ document.body.appendChild(petal);
 }
 </script>
+
 </body>
 </html>
